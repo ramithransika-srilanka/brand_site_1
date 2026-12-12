@@ -21,10 +21,10 @@ if (!p) {
         <p class="pdp__size">${esc(p.size)}</p>
         <div class="pdp__price">${lkr(p.price)}${p.compareAt ? ` <s>${lkr(p.compareAt)}</s> <span class="save">Save ${lkr(p.compareAt - p.price)}</span>` : ""}</div>
         <p class="pdp__tagline">${esc(p.tagline)}</p>
+        <!-- Polysocial Truth API: "Check the truth" and the private trust chat, before checkout (assets/js/polysocial.js). -->
+        <div class="truth-slot" data-truth-sku="${esc(p.sku)}"></div>
         <div class="buy-row">${qtyControl(1, "data-pdp-qty")}<button class="btn" data-pdp-add>Add to bag · ${lkr(p.price)}</button></div>
         <p class="delivery-note">Delivered in 2–4 working days island-wide, next day in Colombo. Cash on delivery available.</p>
-        <!-- Polysocial Truth API: filled by the platform's embed once enabled (assets/js/polysocial.js). -->
-        <div class="truth-slot" data-truth-sku="${esc(p.sku)}"></div>
         <ul class="perks">${p.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
         <div class="accordion">
           <details open><summary>Details</summary><div class="acc-body"><p>${esc(p.description)}</p></div></details>
@@ -54,5 +54,5 @@ if (!p) {
   $("[data-related]").hidden = false;
 
   track("ViewContent", { content_ids: [p.sku], value: p.price });
-  mountTruth();
+  mountTruth({ name: p.name, price: p.price, currency: "LKR", category: p.category });
 }
