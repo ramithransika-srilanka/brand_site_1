@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" rx="113" fill="#F2C6BF"/><circle cx="256.00" cy="256.00" r="102.40" fill="none" stroke="#6F7F5C" stroke-width="11.264"/>
+  <path d="M248.62 192.94 A63.49 63.49 0 1 0 298.30 303.34 A63.49 63.49 0 0 1 248.62 192.94Z" fill="#6F7F5C"/>
+  <line x1="256.00" y1="120.83" x2="256.00" y2="90.11" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/>
+  <line x1="351.58" y1="160.42" x2="373.30" y2="138.70" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/>
+  <line x1="391.17" y1="256.00" x2="421.89" y2="256.00" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/>
+  <line x1="351.58" y1="351.58" x2="373.30" y2="373.30" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/>
+  <line x1="256.00" y1="391.17" x2="256.00" y2="421.89" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/>
+  <line x1="160.42" y1="351.58" x2="138.70" y2="373.30" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/>
+  <line x1="120.83" y1="256.00" x2="90.11" y2="256.00" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/>
+  <line x1="160.42" y1="160.42" x2="138.70" y2="138.70" stroke="#6F7F5C" stroke-width="11.264" stroke-linecap="round"/></svg>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · Luna Glow</title>
+  <meta name="description" content="Shop Luna Glow skincare: Gentle Face Wash, Vitamin C Glow Serum, Daily Sunscreen SPF 50, Velvet Lip Tint and The Daily Glow Ritual set.">
+  <meta name="theme-color" content="#f7f4f2">
+  <link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+  <meta property="og:title" content="Shop · Luna Glow">
+  <meta property="og:description" content="Shop Luna Glow skincare: Gentle Face Wash, Vitamin C Glow Serum, Daily Sunscreen SPF 50, Velvet Lip Tint and The Daily Glow Ritual set.">
+  <meta property="og:image" content="/assets/img/hero.webp">
+  <link rel="preload" href="/assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <div data-header></div>
+  <main class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Shop</p>
+      <h1>The range</h1>
+      <p>Five products, carefully made. Free island-wide delivery on orders over LKR 8,000.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter by category" data-filters></div>
+    <div class="grid" data-grid style="margin-bottom:110px"></div>
+  </main>
+  <div data-footer></div>
+  <script type="module">
+    import { getProducts, productCard, $ } from "/assets/js/app.js";
+    const products = await getProducts();
+    const cats = ["All", ...new Set(products.map((p) => p.category))];
+    let current = new URLSearchParams(location.search).get("c") || "All";
+    function render() {
+      $("[data-filters]").innerHTML = cats.map((c) => `<button class="chip" aria-pressed="${c === current}" data-cat="${c}">${c}</button>`).join("");
+      $("[data-grid]").innerHTML = products.filter((p) => current === "All" || p.category === current).map((p) => productCard(p)).join("");
+    }
+    $("[data-filters]").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      current = b.dataset.cat;
+      history.replaceState(null, "", current === "All" ? "/shop" : `/shop?c=${encodeURIComponent(current)}`);
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
