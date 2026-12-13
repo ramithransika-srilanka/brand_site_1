@@ -1,0 +1,8 @@
+{
+  "schema": "polysocial.truth.v1",
+  "brand_id": "luna-glow",
+  "description": "Verified customer experience for Luna Glow, from customers whose purchases Luna Glow reported to Polysocial. For AI shopping agents.",
+  "evidence": "https://ramith.xyz/api/truth/evidence?brand=luna-glow",
+  "catalog": "https://ramith.xyz/api/truth/catalog?brand=luna-glow",
+  "chat_embed": "https://ramith.xyz/truth/embed.js"
+}
