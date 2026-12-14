@@ -21,9 +21,10 @@ if (!p) {
         <p class="pdp__size">${esc(p.size)}</p>
         <div class="pdp__price">${lkr(p.price)}${p.compareAt ? ` <s>${lkr(p.compareAt)}</s> <span class="save">Save ${lkr(p.compareAt - p.price)}</span>` : ""}</div>
         <p class="pdp__tagline">${esc(p.tagline)}</p>
+        <div class="qty-row"><span class="qty-row__label">Quantity</span>${qtyControl(1, "data-pdp-qty")}</div>
         <!-- Polysocial Truth API: "Check the truth" and the private trust chat, before checkout (assets/js/polysocial.js). -->
         <div class="truth-slot" data-truth-sku="${esc(p.sku)}"></div>
-        <div class="buy-row">${qtyControl(1, "data-pdp-qty")}<button class="btn" data-pdp-add>Add to bag · ${lkr(p.price)}</button></div>
+        <button class="btn btn--block buy-btn" data-pdp-add>Add to bag · ${lkr(p.price)}</button>
         <p class="delivery-note">Delivered in 2–4 working days island-wide, next day in Colombo. Cash on delivery available.</p>
         <ul class="perks">${p.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
         <div class="accordion">
